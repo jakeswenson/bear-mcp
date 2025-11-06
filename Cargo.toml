@@ -1,7 +1,13 @@
 [package]
 name = "bear-mcp"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2024"
+description = "A read-only Model Context Protocol (MCP) server for Bear notes"
+readme = "README.md"
+license = "Parity-7.0.0"
+repository = "https://github.com/jakeswenson/bear-mcp"
+keywords = ["mcp", "bear", "notes"]
+categories = ["command-line-utilities"]
 
 [dependencies]
 anyhow = "1.0"
