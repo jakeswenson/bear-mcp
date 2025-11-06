@@ -70,15 +70,22 @@ List all tags in the Bear database with modification dates.
 
 ### Prerequisites
 
-- Rust toolchain (1.70+)
 - Bear notes app installed on macOS
 - Claude Desktop or another MCP-compatible client
 
-### Building from Source
+### Option 1: Install from crates.io (Recommended)
+
+```bash
+cargo install bear-mcp
+```
+
+The binary will be installed to `~/.cargo/bin/bear-mcp` (which should already be in your PATH if you have Rust installed).
+
+### Option 2: Building from Source
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/jakeswenson/bear-mcp
 cd bear-mcp
 
 # Build the project
@@ -95,6 +102,20 @@ Add the server to your Claude Desktop configuration file:
 
 **Location:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 
+**If installed via cargo install:**
+```json
+{
+  "mcpServers": {
+    "bear": {
+      "command": "/Users/YOUR_USERNAME/.cargo/bin/bear-mcp"
+    }
+  }
+}
+```
+
+Replace `YOUR_USERNAME` with your actual username. You can find the exact path by running `which bear-mcp` in your terminal.
+
+**If built from source:**
 ```json
 {
   "mcpServers": {
@@ -115,7 +136,7 @@ The server uses the `RUST_LOG` environment variable for logging configuration:
 {
   "mcpServers": {
     "bear": {
-      "command": "/Users/YOUR_USERNAME/path/to/bear-mcp/target/release/bear-mcp",
+      "command": "/Users/YOUR_USERNAME/.cargo/bin/bear-mcp",
       "env": {
         "RUST_LOG": "info"
       }
